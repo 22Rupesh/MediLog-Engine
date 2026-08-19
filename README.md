@@ -61,8 +61,8 @@ ctest --test-dir build --output-on-failure
 ```
 
 ## Benchmarks
-A Python log generator and PowerShell benchmark runner are included in the `tools` and `benchmarks` directories. 
-*(Run `generate_logs.py 500000 sample.log` and then `run_benchmarks.ps1` to measure your system's performance!)*
+A fast C++ log generator (`LogGenerator.exe`) and PowerShell benchmark runner are included in the `tools` and `benchmarks` directories. 
+*(Run `.\build\LogGenerator.exe 500000 sample.log` manually or let `run_benchmarks.ps1` generate it to measure your system's performance!)*
 
 | Dataset | Workers | Time | Throughput | Speedup |
 |---------|---------|------|------------|---------|

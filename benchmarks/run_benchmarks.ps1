@@ -1,5 +1,6 @@
 param(
     [string]$Executable = "..\build\MediLogEngine.exe",
+    [string]$Generator = "..\build\LogGenerator.exe",
     [string]$LogFile = "..\sample_data\large_sample.log",
     [int]$Lines = 500000
 )
@@ -7,7 +8,7 @@ param(
 # Check if log file exists, if not generate it
 if (-not (Test-Path $LogFile)) {
     Write-Host "Log file not found. Generating $Lines lines..."
-    python ..\tools\generate_logs.py $Lines $LogFile
+    & $Generator $Lines $LogFile
 }
 
 $workers = @(1, 2, 4, 8)

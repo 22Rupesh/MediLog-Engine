@@ -73,3 +73,8 @@ if(GTest_FOUND)
 
     gtest_discover_tests(MediLogTests)
 endif()
+
+add_executable(
+    LogGenerator
+    tools/generate_logs.cpp
+)
