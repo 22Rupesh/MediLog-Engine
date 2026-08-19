@@ -1,0 +1,5 @@
+C:/Users/DELL/Desktop/MediLog-Engine/build/CMakeFiles/MediLogCore.dir
+C:/Users/DELL/Desktop/MediLog-Engine/build/CMakeFiles/MediLogEngine.dir
+C:/Users/DELL/Desktop/MediLog-Engine/build/CMakeFiles/test.dir
+C:/Users/DELL/Desktop/MediLog-Engine/build/CMakeFiles/edit_cache.dir
+C:/Users/DELL/Desktop/MediLog-Engine/build/CMakeFiles/rebuild_cache.dir
