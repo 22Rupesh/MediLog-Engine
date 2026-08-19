@@ -1,0 +1,23 @@
+{
+    "totalProcessedLines": 7,
+    "validLines": 5,
+    "invalidLines": 1,
+    "unknownSeverity": 1,
+    "severity": {
+        "INFO": 1,
+        "WARN": 1,
+        "ERROR": 2,
+        "FATAL": 1
+    },
+    "subsystemErrors": {
+        "MOD_ECG_SENSOR": 1,
+        "MOD_IMAGING_CT": 1
+    },
+    "criticalAlerts": [
+        {
+            "timestamp": "2026-08-19 10:14:18",
+            "subsystem": "MOD_POWER_SUPPLY",
+            "message": "Main power bus voltage drop below 18V."
+        }
+    ]
+}

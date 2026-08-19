@@ -1,0 +1,8 @@
+[2026-08-19 10:14:01] [INFO] [MOD_ECG_SENSOR] Heart rate telemetry channel initialized.
+[2026-08-19 10:14:05] [WARN] [MOD_COOLING] X-Ray Tube coolant pressure low: 2.1 bar.
+[2026-08-19 10:14:12] [ERROR] [MOD_ECG_SENSOR] Signal interference detected on lead II.
+[2026-08-19 10:14:18] [FATAL] [MOD_POWER_SUPPLY] Main power bus voltage drop below 18V.
+[2026-08-19 10:14:22] [ERROR] [MOD_IMAGING_CT] Detector panel alignment out of tolerance.
+INVALID LOG ENTRY
+[2026-08-19 10:14:30] [DEBUG] [MOD_ECG_SENSOR] Debug diagnostic message.
+[2026-08-19 10:14:35] [ERROR] [] Missing subsystem.

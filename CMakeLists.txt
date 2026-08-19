@@ -17,6 +17,8 @@ endif()
 add_library(
     MediLogCore
     src/MediLogEngine.cpp
+    src/JsonReporter.cpp
+    src/TextReporter.cpp
 )
 
 target_include_directories(

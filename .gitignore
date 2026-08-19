@@ -1,0 +1,11 @@
+build/
+.vscode/
+*.exe
+*.obj
+*.o
+*.a
+CMakeFiles/
+CMakeCache.txt
+Testing/
+reports/benchmark_*.csv
+sample_data/large_*.log

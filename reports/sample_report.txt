@@ -1,0 +1,29 @@
+========================================
+       MediLog Engine Health Report
+========================================
+
+Processing Summary
+------------------
+Total Lines       : 7
+Valid Lines       : 5
+Invalid Lines     : 1
+Unknown Severity  : 1
+
+Severity Summary
+----------------
+INFO              : 1
+WARN              : 1
+ERROR             : 2
+FATAL             : 1
+
+Subsystem Errors
+----------------
+MOD_ECG_SENSOR    : 1
+MOD_IMAGING_CT    : 1
+
+Critical Alerts
+---------------
+[FATAL] MOD_POWER_SUPPLY
+Main power bus voltage drop below 18V.
+
+========================================
