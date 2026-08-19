@@ -1,7 +1,7 @@
 param(
-    [string]$Executable = "..\build\MediLogEngine.exe",
-    [string]$Generator = "..\build\LogGenerator.exe",
-    [string]$LogFile = "..\sample_data\large_sample.log",
+    [string]$Executable = "$PSScriptRoot\..\build\MediLogEngine.exe",
+    [string]$Generator = "$PSScriptRoot\..\build\LogGenerator.exe",
+    [string]$LogFile = "$PSScriptRoot\..\sample_data\large_sample.log",
     [int]$Lines = 500000
 )
 
@@ -60,7 +60,7 @@ foreach ($w in $workers) {
     }
 }
 
-$csvPath = "..\reports\benchmark_results.csv"
+$csvPath = "$PSScriptRoot\..\reports\benchmark_results.csv"
 $results | Export-Csv -Path $csvPath -NoTypeInformation
 Write-Host "----------------------------------------"
 Write-Host "Benchmark complete. Results saved to $csvPath"
