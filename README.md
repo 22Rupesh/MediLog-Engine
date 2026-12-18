@@ -1,4 +1,4 @@
-# MediLog Engine
+﻿# MediLog Engine
 **High-Performance Multithreaded Medical System Log Analyzer**
 
 MediLog Engine is a C++17 command-line tool designed to parse, validate, and aggregate diagnostic telemetry logs from medical device hardware components (like CT Scanners, ECG Sensors, and Cooling Systems). 
@@ -7,7 +7,7 @@ It leverages **asynchronous chunk processing** (`std::async`) and **thread-safe 
 
 ---
 
-## 🚀 Key Technical Features
+## ðŸš€ Key Technical Features
 - **Multithreaded Architecture**: Configurable worker threads process large log files in independent 10,000-line chunks.
 - **Robust Validation**: Detects malformed records, missing severity levels, and empty messages.
 - **Detailed Aggregation**: Tracks occurrences of INFO, WARN, ERROR, and FATAL events, plus subsystem-specific hardware errors.
@@ -16,7 +16,7 @@ It leverages **asynchronous chunk processing** (`std::async`) and **thread-safe 
 
 ---
 
-## 💻 Prerequisites (For Evaluators & Recruiters)
+## ðŸ’» Prerequisites (For Evaluators & Recruiters)
 To build and run this project on your Windows PC, you will need:
 1. **Git**
 2. **CMake** (v3.16 or higher)
@@ -26,7 +26,7 @@ To build and run this project on your Windows PC, you will need:
 
 ---
 
-## 🛠️ Step-by-Step Build & Run Guide
+## Step-by-Step Build & Run Guide
 
 Open **PowerShell** or **VS Code Terminal** and follow these exact steps to see the project in action.
 
@@ -62,7 +62,9 @@ Now, process that half-a-million line file using **8 background worker threads**
 ```powershell
 .\build\MediLogEngine.exe .\sample_data\large_sample.log 8 --json .\reports\report.json --txt .\reports\report.txt
 ```
-*Look at the terminal output! You will see the engine parse, validate, and summarize 500,000 lines in just a few milliseconds. You can view the generated reports in the `reports/` folder.*
+*Look at the terminal output! You will see the engine parse, validate, and summarize the log file and write reports to the `reports/` folder.*
+
+> A small sample log is included at `sample_data/sample_telemetry.log` for quick smoke runs and CI.
 
 ### Step 5: Run Automated Benchmarks (Prove Scalability)
 To prove that the multithreading architecture actually improves performance, run the automated PowerShell benchmark script. It will test the engine on 1, 2, 4, and 8 threads and calculate the **Speedup** and **Throughput**.
@@ -74,7 +76,7 @@ To prove that the multithreading architecture actually improves performance, run
 
 ---
 
-## 🧠 Project Architecture
+## Project Architecture
 
 1. **File Ingestion**: The engine streams the `.log` file rather than loading it entirely into RAM.
 2. **Chunk Dispatcher**: Lines are grouped into chunks of 10,000.
@@ -84,3 +86,6 @@ To prove that the multithreading architecture actually improves performance, run
 
 ---
 **License:** MIT License
+
+
+

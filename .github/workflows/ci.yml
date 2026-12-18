@@ -1,0 +1,42 @@
+﻿name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build-and-test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Configure (CMake)
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+
+      - name: Build
+        run: cmake --build build --config Release
+
+      - name: Run tests
+        run: ctest --test-dir build -C Release --output-on-failure
+
+      - name: Smoke run (sample log)
+        shell: bash
+        run: |
+          if [ -f "./build/Release/MediLogEngine.exe" ]; then
+            BIN="./build/Release/MediLogEngine.exe"
+          elif [ -f "./build/Release/MediLogEngine" ]; then
+            BIN="./build/Release/MediLogEngine"
+          elif [ -f "./build/MediLogEngine.exe" ]; then
+            BIN="./build/MediLogEngine.exe"
+          else
+            BIN="./build/MediLogEngine"
+          fi
+          "$BIN" sample_data/sample.log 2 --json build/report.json --txt build/report.txt

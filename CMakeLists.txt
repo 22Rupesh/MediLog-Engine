@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.16)
+﻿cmake_minimum_required(VERSION 3.16)
 
 project(
     MediLogEngine
@@ -13,7 +13,11 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 if(MSVC)
     add_compile_options(/W4 /permissive-)
 else()
-    set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -static -static-libgcc -static-libstdc++")
+    add_compile_options(-Wall -Wextra -pedantic)
+    # Keep static runtime on MinGW/Windows toolchains where supported.
+    if(WIN32)
+        set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -static -static-libgcc -static-libstdc++")
+    endif()
 endif()
 
 add_library(
@@ -40,21 +44,18 @@ target_link_libraries(
     MediLogCore
 )
 
-if(MSVC)
-    target_compile_options(
-        MediLogCore
-        PRIVATE
-        /W4
-    )
-
-    target_compile_options(
-        MediLogEngine
-        PRIVATE
-        /W4
-    )
-endif()
+add_executable(
+    LogGenerator
+    tools/generate_logs.cpp
+)
 
 enable_testing()
+
+# Smoke test: engine processes the included sample log successfully.
+add_test(
+    NAME medi_log_engine_sample
+    COMMAND MediLogEngine ${PROJECT_SOURCE_DIR}/sample_data/sample_telemetry.log 2 --json ${CMAKE_BINARY_DIR}/smoke_report.json --txt ${CMAKE_BINARY_DIR}/smoke_report.txt
+)
 
 find_package(GTest QUIET)
 
@@ -72,11 +73,5 @@ if(GTest_FOUND)
     )
 
     include(GoogleTest)
-
     gtest_discover_tests(MediLogTests)
 endif()
-
-add_executable(
-    LogGenerator
-    tools/generate_logs.cpp
-)
