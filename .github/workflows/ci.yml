@@ -39,4 +39,5 @@ jobs:
           else
             BIN="./build/MediLogEngine"
           fi
-          "$BIN" sample_data/sample.log 2 --json build/report.json --txt build/report.txt
+          "$BIN" sample_data/sample_telemetry.log 2 --json build/report.json --txt build/report.txt
+
